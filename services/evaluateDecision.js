@@ -1,9 +1,15 @@
 function evaluateDecision({ age, income, history }) {
-   if (typeof age !== 'number' || typeof income !== 'number' || !Array.isArray(history) || !Array.isArracy(history)) {
-    throw new Error("Invalid input types");
-   }
-
-   const total = history.reduce((sum, n) => + n, 0);
+   if (
+  typeof age !== 'number' ||
+  typeof income !== 'number' ||
+  !Array.isArray(history) ||
+  !history.every(n => typeof n === 'number')
+) {
+  throw new Error("Invalid input types");
+}
+    // FIXED: Correct accumulation
+   const total = history.reduce((sum, n) => sum 
+   + n, 0);
 
    if (age < 18) return { decision: "reject", score: total };
    if (income < 20000) return { decision: "review", score: total };
